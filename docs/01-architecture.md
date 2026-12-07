@@ -40,6 +40,8 @@ flowchart LR
 
 AEC 应关注扬声器实际播放的相关内容。仅从媒体轨取参考可能遗漏后级混入的导航或提示音。精确的参考点和同步方式需结合 DSP 拓扑及可用反馈设计。
 
+把音区、时延、外部提示音和故障覆盖串成整车方案，可接着阅读 [系统设计框架](09-system-design.md)。
+
 ## 资料
 
 - [NXP I²S Bus Specification（UM11732）](https://www.nxp.com/docs/en/user-manual/UM11732.pdf)

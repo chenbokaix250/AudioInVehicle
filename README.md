@@ -1,32 +1,41 @@
 # 车载音频技术笔记
 
-面向首次接触座舱音频的嵌入式、Android 和系统集成工程师，从一段 PCM 如何到达扬声器开始，逐步梳理业务路由、时钟、功放管理和台架验证。
+面向座舱音频的嵌入式、Android 和系统集成工程师。从一段 PCM 到扬声器，逐步理解整车业务、软件架构、硬件连接和验证方法。
 
-| 章节 | 解决的问题 |
+## 阅读路线
+
+| 你想解决的问题 | 阅读路线 |
 | --- | --- |
-| [01 系统架构与音频基础](docs/01-architecture.md) | PCM、采样、缓冲、音频链路、媒体与告警如何协同 |
-| [02 Linux 音频](docs/02-linux.md) | ALSA、ASoC、用户态媒体管线与板级调试 |
-| [03 Android Automotive 音频](docs/03-android.md) | CarAudioService、焦点、音区、音量组、两类 HAL |
-| [04 MCU 音频与功放控制](docs/04-mcu.md) | SAI、DMA、提示音、启停状态机、故障恢复 |
-| [05 功放与扬声器连接](docs/05-amplifiers.md) | 共享 TDM、A²B 菊链、模拟级联、BTL/PBTL |
-| [06 协议与接口选型](docs/06-protocols.md) | I²S、TDM、PDM、A²B、以太网 AVB/TSN、CAN、UDS、蓝牙 |
-| [07 八通道参考方案与台架排障](docs/07-integration.md) | 从业务、逻辑端口和 TDM 槽追到扬声器，并定义可观测的验收项 |
-| [08 Linux 车载音频入门](docs/08-linux-audio-bringup.md) | 用可复现的播放和录音练习，把 ALSA、ASoC、时钟、设备树和功放排障串起来 |
+| 第一次接触车载音频 | [01 系统与 PCM 基础](docs/01-architecture.md) → [08 跟着音频样本走一遍](docs/08-linux-audio-bringup.md) → [09 看懂整车音频架构](docs/09-system-design.md) |
+| 负责 Linux/BSP 或板级集成 | [02 Linux 音频栈](docs/02-linux.md) → [08 双声道入门与排障](docs/08-linux-audio-bringup.md) → [10 ASoC 与 TDM 集成](docs/10-asoc-board-integration.md) |
+| 负责 AAOS 或 MCU 业务 | [09 业务如何映射到硬件](docs/09-system-design.md) → [03 AAOS 策略](docs/03-android.md) 或 [04 MCU 音频与控制](docs/04-mcu.md) → [07 八通道验证](docs/07-integration.md) |
+| 选功放、接口或车载网络 | [05 功放连接](docs/05-amplifiers.md) → [06 协议选型](docs/06-protocols.md) → [09 拓扑、时钟与故障](docs/09-system-design.md) |
 
-文档以公开资料为依据。示例中的通道编号、优先级和参数用于讲解，实车集成时应核对 OEM 需求、硬件数据手册、BSP 和系统版本。
+## 知识地图
 
-第一次接触 Linux 音频驱动可以直接从 [08 入门教程](docs/08-linux-audio-bringup.md) 开始。
+| 领域 | 必须能回答的问题 | 章节 |
+| --- | --- | --- |
+| 音频基础 | 采样率、有效位宽、容器、槽宽与延迟如何换算？ | [01 系统架构与音频基础](docs/01-architecture.md)、[08 Linux 车载音频入门](docs/08-linux-audio-bringup.md) |
+| 整车系统设计 | 谁决定播放，样本去哪里，什么故障会影响声音可用性？ | [09 系统设计框架](docs/09-system-design.md) |
+| AAOS 业务策略 | 媒体、导航、通话与告警如何参与焦点、音区、音量和路由？ | [03 Android Automotive 音频](docs/03-android.md) |
+| Linux 板级实现 | 声卡、DAI、DMA 和 DAPM 如何关联？如何验证 TDM 多功放？ | [02 Linux 音频](docs/02-linux.md)、[10 ASoC 板级集成](docs/10-asoc-board-integration.md) |
+| MCU 与运行状态 | 上电、静音、提示音、故障与主机重启时如何协同？ | [04 MCU 音频与功放控制](docs/04-mcu.md) |
+| DSP、传输与功放 | 在哪里混音、分频和限幅？板内总线与跨 ECU 网络各怎样交付样本？ | [05 功放与扬声器连接](docs/05-amplifiers.md)、[06 协议与接口选型](docs/06-protocols.md)、[09 系统设计框架](docs/09-system-design.md) |
+| 集成与验证 | 从用户听感怎么追到端口、槽位和硬件，怎样测试正常及故障场景？ | [07 八通道参考方案](docs/07-integration.md)、[10 ASoC 板级集成](docs/10-asoc-board-integration.md) |
+
+每个深入专题从场景、部件职责和信号流讲起，再展开接口参数、可观测证据和验证案例。例子用于讲解，实车集成时应核对 OEM 需求、硬件数据手册、BSP 和系统版本。
 
 ## 后续专题
 
-- [ ] Linux ASoC 板卡移植案例，追踪设备树、DAI link、时钟和 DAPM。
+- [x] Linux ASoC 板级移植方法，追踪设备树、DAI link、时钟和 DAPM，案例待实板验证。
 - [ ] AAOS 音区与音量组案例，将媒体、导航和外部提示音追到各自的输出端口。
 - [ ] A²B 节点发现、上下行槽位分配、故障恢复与代际差异。
 - [ ] MCU 提示音延迟预算、与主机交接及独立告警路径验证。
-- [ ] 功放增益结构、削波、热降额、负载诊断与台架测量。
+- [ ] DSP 信号处理与功放增益结构，覆盖 EQ、分频、削波、热降额和负载诊断。
 - [ ] 蓝牙媒体与通话、车内麦克风及回声消除、AVB/TSN 音频链路。
 
 ## 更新记录
 
+- 2026-12-07 新增阅读路线和知识地图，补充整车系统设计框架与 ASoC 板级集成。
 - 2026-12-07 补充 Linux 车载音频入门教程，包含时钟演算、双声道测试和台架排查。
 - 2026-12-07 建立知识目录并发布七篇基础笔记。

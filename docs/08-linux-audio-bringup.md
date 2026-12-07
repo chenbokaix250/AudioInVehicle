@@ -173,6 +173,8 @@ arecord -D hw:0,0 -t wav -f S16_LE -r 48000 -c 1 -d 5 mic-test.wav
 2. **播放命令成功、I²S 数据正常，第一步还需测哪里？** 在模拟 codec 方案先验证 codec 模拟输出，再逐级检查功放输入、使能、输出和负载。在数字功放方案直接核对槽位、器件状态与负载。
 3. **导航能让音乐自动降音，哪层负责？** AAOS 和 OEM 策略决定交互，实际衰减可由应用、平台音频栈或外部 DSP 落实，取决于路由拓扑和产品实现。
 
+完成本章的双声道实验后，可用 [ASoC 板级集成](10-asoc-board-integration.md) 将路径扩展到 TDM 多功放。
+
 关联阅读：[AAOS 业务路由](03-android.md) · [MCU 音频](04-mcu.md) · [功放连接](05-amplifiers.md) · [协议选型](06-protocols.md) · [八通道案例](07-integration.md)
 
 阅读线索参考了一口吃懂硬件的《Linux音频驱动图解》。本文的计算、台架示例与 Linux 术语分别按公开规范和上文所列资料核对。
