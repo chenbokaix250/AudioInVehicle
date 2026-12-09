@@ -9,7 +9,7 @@
 | 第一次接触车载音频 | [01 系统与 PCM 基础](docs/01-architecture.md) → [08 跟着音频样本走一遍](docs/08-linux-audio-bringup.md) → [09 看懂整车音频架构](docs/09-system-design.md) |
 | 负责 Linux/BSP 或板级集成 | [02 Linux 音频栈](docs/02-linux.md) → [08 双声道入门与排障](docs/08-linux-audio-bringup.md) → [10 ASoC 与 TDM 集成](docs/10-asoc-board-integration.md) |
 | 负责 AAOS 或 MCU 业务 | [09 业务如何映射到硬件](docs/09-system-design.md) → [11 AAOS 多音区](docs/11-aaos-zones-routing.md) 或 [04 MCU 音频与控制](docs/04-mcu.md) → [07 八通道验证](docs/07-integration.md) |
-| 选功放、接口或车载网络 | [05 功放连接](docs/05-amplifiers.md) → [06 协议选型](docs/06-protocols.md) → [09 拓扑、时钟与故障](docs/09-system-design.md) |
+| 选功放、接口或车载网络 | [05 功放连接](docs/05-amplifiers.md) → [06 协议选型](docs/06-protocols.md) → [12 A²B 网络](docs/12-a2b-network.md) → [09 拓扑、时钟与故障](docs/09-system-design.md) |
 
 ## 知识地图
 
@@ -20,7 +20,7 @@
 | AAOS 业务策略 | 媒体、导航、通话与告警如何参与焦点、音区、音量和路由？ | [03 Android Automotive 音频](docs/03-android.md)、[11 AAOS 多音区](docs/11-aaos-zones-routing.md) |
 | Linux 板级实现 | 声卡、DAI、DMA 和 DAPM 如何关联？如何验证 TDM 多功放？ | [02 Linux 音频](docs/02-linux.md)、[10 ASoC 板级集成](docs/10-asoc-board-integration.md) |
 | MCU 与运行状态 | 上电、静音、提示音、故障与主机重启时如何协同？ | [04 MCU 音频与功放控制](docs/04-mcu.md) |
-| DSP、传输与功放 | 在哪里混音、分频和限幅？板内总线与跨 ECU 网络各怎样交付样本？ | [05 功放与扬声器连接](docs/05-amplifiers.md)、[06 协议与接口选型](docs/06-protocols.md)、[09 系统设计框架](docs/09-system-design.md) |
+| DSP、传输与功放 | 在哪里混音、分频和限幅？板内总线与跨 ECU 网络各怎样交付样本？ | [05 功放与扬声器连接](docs/05-amplifiers.md)、[06 协议与接口选型](docs/06-protocols.md)、[09 系统设计框架](docs/09-system-design.md)、[12 A²B 音频网络](docs/12-a2b-network.md) |
 | 集成与验证 | 从用户听感怎么追到端口、槽位和硬件，怎样测试正常及故障场景？ | [07 八通道参考方案](docs/07-integration.md)、[10 ASoC 板级集成](docs/10-asoc-board-integration.md) |
 
 每个深入专题从场景、部件职责和信号流讲起，再展开接口参数、可观测证据和验证案例。例子用于讲解，实车集成时应核对 OEM 需求、硬件数据手册、BSP 和系统版本。
@@ -29,13 +29,14 @@
 
 - [x] Linux ASoC 板级移植方法，追踪设备树、DAI link、时钟和 DAPM，案例待实板验证。
 - [x] AAOS 音区与音量组案例，将媒体、导航和外部提示音追到各自的输出端口。
-- [ ] A²B 节点发现、上下行槽位分配、故障恢复与代际差异。
+- [x] A²B 节点发现、上下行槽位分配、故障恢复与代际差异。
 - [ ] MCU 提示音延迟预算、与主机交接及独立告警路径验证。
 - [ ] DSP 信号处理与功放增益结构，覆盖 EQ、分频、削波、热降额和负载诊断。
 - [ ] 蓝牙媒体与通话、车内麦克风及回声消除、AVB/TSN 音频链路。
 
 ## 更新记录
 
+- 2026-12-09 新增 A²B 音频网络专题，包含双向槽位、节点发现、断链恢复及跨代选型。
 - 2026-12-08 新增 AAOS 多音区专题，贯通音频用途、焦点、音量组、输出地址与 DSP 验证。
 - 2026-12-07 新增阅读路线和知识地图，补充整车系统设计框架与 ASoC 板级集成。
 - 2026-12-07 补充 Linux 车载音频入门教程，包含时钟演算、双声道测试和台架排查。
