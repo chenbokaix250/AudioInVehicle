@@ -24,6 +24,8 @@ MCU 可以只管理功放的电源、复位、静音和诊断，也可以生成�
 
 对主机与 MCU 的状态同步，可让控制方返回已实际生效的状态、最近故障和运行代次，并定义命令超时及重复命令的处理。这样主机重启后能重建实际状态。
 
+主机重启期间的发声依赖、首声预算与恢复验收见 [MCU 提示音专题](13-mcu-chime-availability.md)。
+
 ## 资料
 
 - [ST AN5593，SAI 的 GPDMA 配置](https://www.st.com/content/st_com/en/technical-documents/an5593-how-to-use-the-gpdma-for-stm32-mcus-stmicroelectronics_asset/chunk-004-topic-an5593-gpdma-config-comm-audio-math-periphs.html)
