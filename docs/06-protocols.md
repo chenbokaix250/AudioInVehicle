@@ -23,6 +23,8 @@ CAN 上的控制命令通常描述要播放的提示音或要应用的增益，�
 
 需要进一步推导远端功放和麦克风的槽位，可阅读 [A²B 音频网络](12-a2b-network.md)。
 
+关于媒体到通话的业务切换及麦克风回声参考，可继续读 [蓝牙媒体与免提通话](15-bluetooth-voice-aec.md)。
+
 ## 资料
 
 - [NXP I²S UM11732](https://www.nxp.com/docs/en/user-manual/UM11732.pdf)
