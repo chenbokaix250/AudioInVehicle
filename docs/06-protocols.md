@@ -25,6 +25,8 @@ CAN 上的控制命令通常描述要播放的提示音或要应用的增益，�
 
 关于媒体到通话的业务切换及麦克风回声参考，可继续读 [蓝牙媒体与免提通话](15-bluetooth-voice-aec.md)。
 
+使用交换网络时，见 [AVB/TSN 音频](16-avb-tsn-audio.md) 的定时播放、网络占用和验收示例。
+
 ## 资料
 
 - [NXP I²S UM11732](https://www.nxp.com/docs/en/user-manual/UM11732.pdf)
