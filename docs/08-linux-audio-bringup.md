@@ -178,3 +178,5 @@ arecord -D hw:0,0 -t wav -f S16_LE -r 48000 -c 1 -d 5 mic-test.wav
 关联阅读：[AAOS 业务路由](03-android.md) · [MCU 音频](04-mcu.md) · [功放连接](05-amplifiers.md) · [协议选型](06-protocols.md) · [八通道案例](07-integration.md)
 
 阅读线索参考了一口吃懂硬件的《Linux音频驱动图解》。本文的计算、台架示例与 Linux 术语分别按公开规范和上文所列资料核对。
+
+缓冲水位、DMA 通知和断音恢复的深入分析见 [PCM DMA 与 XRUN](20-linux-pcm-dma-xrun.md)。
