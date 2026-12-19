@@ -19,7 +19,7 @@
 | 整车系统设计 | 谁决定播放，样本去哪里，什么故障会影响声音可用性？ | [09 系统设计框架](docs/09-system-design.md) |
 | AAOS 业务策略 | 媒体、导航、通话与告警如何参与焦点、音区、音量和路由？ | [03 Android Automotive 音频](docs/03-android.md)、[11 AAOS 多音区](docs/11-aaos-zones-routing.md) |
 | Linux 板级实现 | 声卡、DAI、DMA 和 DAPM 如何关联？如何验证 TDM 多功放？ | [02 Linux 音频](docs/02-linux.md)、[10 ASoC 板级集成](docs/10-asoc-board-integration.md)、[20 PCM DMA 与 XRUN](docs/20-linux-pcm-dma-xrun.md) |
-| MCU 与运行状态 | 上电、静音、提示音、故障与主机重启时如何协同？ | [04 MCU 音频与功放控制](docs/04-mcu.md)、[13 MCU 提示音](docs/13-mcu-chime-availability.md) |
+| MCU 与运行状态 | 上电、静音、提示音、故障与主机重启时如何协同？ | [04 MCU 音频与功放控制](docs/04-mcu.md)、[13 MCU 提示音](docs/13-mcu-chime-availability.md)、[21 功放控制与诊断通信](docs/21-amplifier-control-diagnostics.md) |
 | DSP、传输与功放 | 在哪里混音、分频和限幅？板内总线与跨 ECU 网络各怎样交付样本？ | [05 功放与扬声器连接](docs/05-amplifiers.md)、[06 协议与接口选型](docs/06-protocols.md)、[09 系统设计框架](docs/09-system-design.md)、[12 A²B 音频网络](docs/12-a2b-network.md)、[14 DSP 与功放增益](docs/14-dsp-amplifier-gain.md) |
 | 车载以太网音频 | 多个 ECU 如何共用时间基准、控制排队并按时播放？ | [16 AVB/TSN 音频](docs/16-avb-tsn-audio.md) |
 | 蓝牙媒体与通话 | 怎样从手机媒体切换到双向语音？车内麦克风和回声参考在哪里接入？ | [15 蓝牙通话与 AEC](docs/15-bluetooth-voice-aec.md)、[18 车内麦克风阵列](docs/18-microphone-array.md) |
@@ -40,11 +40,12 @@
 - [x] 车内麦克风阵列与语音采集，覆盖通道同步、标定和算法输入，案例待台架验证。
 - [x] 音频延迟与音质台架测量，覆盖跨 ECU 同步录波、重复性和结果判读，案例待台架验证。
 - [x] 深挖 Linux PCM DMA、XRUN 与缓冲调度，覆盖实时性、缓冲与流恢复，案例待上板验证。
-- [ ] 车载功放控制与诊断通信，覆盖 I²C、GPIO、故障映射和 UDS。
+- [x] 车载功放控制与诊断通信，覆盖 I²C、GPIO、故障映射和 UDS，案例待台架验证。
 - [ ] 音频采样率转换与时钟漂移，覆盖独立时钟域、缓冲水位和 ASRC。
 
 ## 更新记录
 
+- 2026-12-19 新增车载功放控制与诊断通信专题，覆盖寄存器解码、事件确认与 UDS 查询。
 - 2026-12-18 新增 Linux PCM DMA 专题，覆盖环形缓冲指针、周期通知、XRUN 和流恢复。
 - 2026-12-17 新增车载音频台架测量专题，包含回环与单向延迟、合成信号相关分析、THD+N 及复测记录。
 - 2026-12-16 新增车内麦克风阵列专题，覆盖 PDM 抽取、通道同步、阵列时延和标定。
