@@ -95,3 +95,5 @@ cat /proc/asound/card0/pcm0p/sub0/status
 可用受控的持续负载、暂停生产样本和已支持的 XRUN 注入接口复现实验。记录最小水位、应用最大补充间隔、XRUN 次数、恢复时间和声学中断长度，并用多个缓冲配置重复比较。对于主机重启期间的独立提示音，还需验证其路径的资源是否仍可用。
 
 关联阅读：[Linux 音频入门](08-linux-audio-bringup.md) · [ASoC 板级集成](10-asoc-board-integration.md) · [音频台架测量](19-audio-bench-measurement.md)。
+
+独立采样时钟引起的长期缓冲水位变化与转换方法见 [时钟漂移与 ASRC](22-audio-clock-drift-asrc.md)。
