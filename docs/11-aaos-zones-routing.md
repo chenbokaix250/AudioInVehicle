@@ -40,7 +40,7 @@ flowchart LR
 配置需要两个层次相互对应。
 
 1. `car_audio_configuration.xml` 声明音区、音区配置、音量组，以及上下文对应的设备地址。每个音区配置都要覆盖系统要求的全部上下文。同一音量组下的设备应使用一致的增益配置。v3 主音区只有一个配置，非主音区可按产品需要配置多个。
-2. `audio_policy_configuration.xml` 提供与这些地址相符的输出设备端口。还应核对输出 mix port、连接 route、格式能力和增益范围。地址由产品约定，Vendor Audio HAL 负责把该逻辑端口对应到实际驱动端点或 DSP 输入。
+2. Core Audio HAL 的设备端口应与这些地址对应。HIDL 方案通常由 `audio_policy_configuration.xml` 描述，AIDL 方案由 HAL 接口向框架提供实际配置。下方 XML 是产品内部配置的一种示例。还应核对输出 mix port、连接 route、格式能力和增益范围。地址由产品约定，Vendor Audio HAL 负责把该逻辑端口对应到实际驱动端点或 DSP 输入。
 
 以下是教学用节选，只保留本例要追踪的上下文和端口地址。量产配置还要补齐上下文、设备参数、mix ports 与 routes。
 
@@ -121,3 +121,5 @@ AudioControl HAL 传的是控制信息。Core Audio HAL 负责交付实际音频
 可先从 `adb shell dumpsys car_service` 检查音区、焦点和音量状态，再用 `adb shell dumpsys media.audio_policy` 与 `adb shell dumpsys media.audio_flinger` 追设备及活动流。最后从 Vendor HAL、DSP 和台架采样做交叉验证。调试字段和权限随构建而异。台架测后排是否受影响时，记录后排设备的输出电平和音区内的声学结果，便于区分数字串路与车厢内的声学泄漏。 [AOSP Automotive Audio Overview](https://source.android.com/docs/automotive/audio)
 
 关联阅读：[AAOS 音频入门](03-android.md) · [MCU 音频与功放控制](04-mcu.md) · [ASoC 与 TDM 集成](10-asoc-board-integration.md)
+
+[Android Audio HAL 深挖](23-android-audio-hal-streams.md) 介绍端口、流生命周期与输出线程的版本差异。
