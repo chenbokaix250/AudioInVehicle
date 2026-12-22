@@ -73,3 +73,5 @@ flowchart LR
 4. **负载故障与恢复。** 用项目批准的台架工装模拟开路等条件，确认故障通道、上报和恢复。恢复后重新检查各逻辑源到扬声器的映射及电平。
 
 关于 I²C 状态读取、故障到物理通道的映射与 UDS 诊断，见 [功放控制与诊断通信](21-amplifier-control-diagnostics.md)。
+
+DSP 参数成组下发、增益斜坡、配置版本和恢复详见 [DSP 参数与配置生命周期](24-dsp-configuration-lifecycle.md)。
