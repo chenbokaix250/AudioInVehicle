@@ -36,3 +36,5 @@ adb shell dumpsys media.audio_flinger
 - [AOSP Audio Focus](https://source.android.com/docs/automotive/audio/audio-focus)
 - [AOSP AudioControl HAL](https://source.android.com/docs/automotive/audio/audio-control-hal)
 - [AOSP Volume Management](https://source.android.com/docs/automotive/audio/volume-management)
+
+关于外部收音机的 Broadcast Radio HAL、音源接入与业务切换，见 [车载收音机与外部媒体源](25-radio-external-media.md)。
