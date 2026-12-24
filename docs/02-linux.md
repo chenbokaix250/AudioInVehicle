@@ -36,3 +36,5 @@ aplay -D hw:0,0 --dump-hw-params test.wav
 - [Linux Kernel DAPM](https://docs.kernel.org/sound/soc/dapm.html)
 - [PipeWire Overview](https://docs.pipewire.org/page_overview.html)
 - [GStreamer Application Development](https://gstreamer.freedesktop.org/documentation/application-development/basics/index.html)
+
+用户态媒体管线、共享音频服务及硬件 PCM 占用的详细说明见 [Linux 用户态音频](26-linux-userspace-media-pipeline.md)。

@@ -18,7 +18,7 @@
 | 音频基础 | 采样率、有效位宽、容器、槽宽与延迟如何换算？ | [01 系统架构与音频基础](docs/01-architecture.md)、[08 Linux 车载音频入门](docs/08-linux-audio-bringup.md)、[22 时钟漂移与 ASRC](docs/22-audio-clock-drift-asrc.md) |
 | 整车系统设计 | 谁决定播放，样本去哪里，什么故障会影响声音可用性？ | [09 系统设计框架](docs/09-system-design.md) |
 | AAOS 业务策略 | 媒体、导航、通话与告警如何参与焦点、音区、音量和路由？ | [03 Android Automotive 音频](docs/03-android.md)、[11 AAOS 多音区](docs/11-aaos-zones-routing.md)、[23 Android Audio HAL](docs/23-android-audio-hal-streams.md)、[25 收音机与外部媒体](docs/25-radio-external-media.md) |
-| Linux 板级实现 | 声卡、DAI、DMA 和 DAPM 如何关联？如何验证 TDM 多功放？ | [02 Linux 音频](docs/02-linux.md)、[10 ASoC 板级集成](docs/10-asoc-board-integration.md)、[20 PCM DMA 与 XRUN](docs/20-linux-pcm-dma-xrun.md) |
+| Linux 板级实现 | 声卡、DAI、DMA 和 DAPM 如何关联？如何验证 TDM 多功放？ | [02 Linux 音频](docs/02-linux.md)、[10 ASoC 板级集成](docs/10-asoc-board-integration.md)、[20 PCM DMA 与 XRUN](docs/20-linux-pcm-dma-xrun.md)、[26 Linux 用户态音频](docs/26-linux-userspace-media-pipeline.md) |
 | MCU 与运行状态 | 上电、静音、提示音、故障与主机重启时如何协同？ | [04 MCU 音频与功放控制](docs/04-mcu.md)、[13 MCU 提示音](docs/13-mcu-chime-availability.md)、[21 功放控制与诊断通信](docs/21-amplifier-control-diagnostics.md) |
 | DSP、传输与功放 | 在哪里混音、分频和限幅？板内总线与跨 ECU 网络各怎样交付样本？ | [05 功放与扬声器连接](docs/05-amplifiers.md)、[06 协议与接口选型](docs/06-protocols.md)、[09 系统设计框架](docs/09-system-design.md)、[12 A²B 音频网络](docs/12-a2b-network.md)、[14 DSP 与功放增益](docs/14-dsp-amplifier-gain.md)、[24 DSP 参数与配置](docs/24-dsp-configuration-lifecycle.md) |
 | 车载以太网音频 | 多个 ECU 如何共用时间基准、控制排队并按时播放？ | [16 AVB/TSN 音频](docs/16-avb-tsn-audio.md) |
@@ -45,12 +45,13 @@
 - [x] Android Audio HAL 分层接口与 stream 生命周期，覆盖 AIDL/HIDL 版本及正常、直通和卸载路径，案例待车机验证。
 - [x] DSP 参数下发与配置版本，覆盖增益斜坡、配置一致性和故障恢复，案例待产品台架验证。
 - [x] 车载收音机、外部媒体源与业务焦点，覆盖调谐器接入及与导航、通话并播，案例待车机验证。
-- [ ] Linux 音频用户态服务与媒体管线，覆盖 ALSA 插件、PipeWire、GStreamer 与独占硬件端点。
+- [x] Linux 音频用户态服务与媒体管线，覆盖 ALSA 插件、PipeWire、GStreamer 与独占硬件端点，命令待 Linux 目标板验证。
 - [ ] 车载音频电源状态与休眠唤醒，覆盖 DAPM、MCU、时钟和功放静音时序。
 - [ ] 车载音频通道映射与诊断联调，建立从业务、DSP、槽位到实物通道的完整核对方法。
 
 ## 更新记录
 
+- 2026-12-24 新增 Linux 用户态音频服务与媒体管线专题，覆盖 ALSA 插件、GStreamer 格式协商与 PipeWire 图调度。
 - 2026-12-23 新增车载收音机与外部媒体源专题，覆盖调谐、HwAudioSource、音频 patch 及焦点切换。
 - 2026-12-22 新增 DSP 参数与配置生命周期专题，包含 Safeload、配置一致性、平滑增益与恢复。
 - 2026-12-21 新增 Android Audio HAL 专题，涵盖 AIDL/HIDL、端口和流生命周期以及输出线程。
