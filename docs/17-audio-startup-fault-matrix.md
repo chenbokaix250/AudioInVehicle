@@ -69,3 +69,5 @@ Linux 的 DAPM 会参考活动流、控件状态和路径图来控制部件供�
 关联阅读包括 [系统设计框架](09-system-design.md)、[八通道验证](07-integration.md)、[A²B 故障恢复](12-a2b-network.md)和 [DSP 与功放故障诊断](14-dsp-amplifier-gain.md)。
 
 同步录波、相关时延分析和音质指标的具体测量方法见 [音频台架测量与结果判读](19-audio-bench-measurement.md)。
+
+休眠取消、时钟恢复和功放关断间隔的细化方法见 [车载音频电源管理与休眠唤醒](27-audio-power-suspend-resume.md)。
