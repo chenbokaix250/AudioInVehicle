@@ -33,5 +33,6 @@
 ## 相关章节
 
 - [从 Android 逻辑端口查到物理输出](03-android.md)
+- [业务声道、TDM 槽、扬声器与诊断位置的逐级核对](28-audio-channel-mapping.md)
 - [功放连接与负载诊断](05-amplifiers.md)
 - [时钟、协议和节点接口](06-protocols.md)

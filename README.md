@@ -23,7 +23,7 @@
 | DSP、传输与功放 | 在哪里混音、分频和限幅？板内总线与跨 ECU 网络各怎样交付样本？ | [05 功放与扬声器连接](docs/05-amplifiers.md)、[06 协议与接口选型](docs/06-protocols.md)、[09 系统设计框架](docs/09-system-design.md)、[12 A²B 音频网络](docs/12-a2b-network.md)、[14 DSP 与功放增益](docs/14-dsp-amplifier-gain.md)、[24 DSP 参数与配置](docs/24-dsp-configuration-lifecycle.md) |
 | 车载以太网音频 | 多个 ECU 如何共用时间基准、控制排队并按时播放？ | [16 AVB/TSN 音频](docs/16-avb-tsn-audio.md) |
 | 蓝牙媒体与通话 | 怎样从手机媒体切换到双向语音？车内麦克风和回声参考在哪里接入？ | [15 蓝牙通话与 AEC](docs/15-bluetooth-voice-aec.md)、[18 车内麦克风阵列](docs/18-microphone-array.md) |
-| 集成与验证 | 从用户听感怎么追到端口、槽位和硬件，怎样测试正常及故障场景？ | [07 八通道参考方案](docs/07-integration.md)、[10 ASoC 板级集成](docs/10-asoc-board-integration.md)、[17 整车启动与故障矩阵](docs/17-audio-startup-fault-matrix.md)、[19 音频台架测量](docs/19-audio-bench-measurement.md) |
+| 集成与验证 | 从用户听感怎么追到端口、槽位和硬件，怎样测试正常及故障场景？ | [07 八通道参考方案](docs/07-integration.md)、[10 ASoC 板级集成](docs/10-asoc-board-integration.md)、[17 整车启动与故障矩阵](docs/17-audio-startup-fault-matrix.md)、[19 音频台架测量](docs/19-audio-bench-measurement.md)、[28 通道映射与诊断联调](docs/28-audio-channel-mapping.md) |
 
 每个深入专题从场景、部件职责和信号流讲起，再展开接口参数、可观测证据和验证案例。例子用于讲解，实车集成时应核对 OEM 需求、硬件数据手册、BSP 和系统版本。
 
@@ -47,10 +47,13 @@
 - [x] 车载收音机、外部媒体源与业务焦点，覆盖调谐器接入及与导航、通话并播，案例待车机验证。
 - [x] Linux 音频用户态服务与媒体管线，覆盖 ALSA 插件、PipeWire、GStreamer 与独占硬件端点，命令待 Linux 目标板验证。
 - [x] 车载音频电源状态与休眠唤醒，覆盖 DAPM、MCU、时钟和功放静音时序，案例待目标台架验证。
-- [ ] 车载音频通道映射与诊断联调，建立从业务、DSP、槽位到实物通道的完整核对方法。
+- [x] 车载音频通道映射与诊断联调，建立从业务、DSP、槽位到实物通道的核对方法，案例待目标台架验证。
+- [ ] 座舱多扬声器的极性、分频与时延对齐，覆盖分频点相加、测量基准和座位间的取舍。
+- [ ] 功放供电压降、削波与热降额的联合验证，覆盖电源与输出波形同步采集及故障区分。
 
 ## 更新记录
 
+- 2026-12-27 新增车载音频通道映射与诊断联调专题，覆盖八槽映射、功放通道重排、逐级打点和故障位置核对。
 - 2026-12-26 新增车载音频休眠唤醒专题，覆盖 AAOS、Linux DAPM、MCU 与功放时序及首声预算。
 - 2026-12-24 新增 Linux 用户态音频服务与媒体管线专题，覆盖 ALSA 插件、GStreamer 格式协商与 PipeWire 图调度。
 - 2026-12-23 新增车载收音机与外部媒体源专题，覆盖调谐、HwAudioSource、音频 patch 及焦点切换。
