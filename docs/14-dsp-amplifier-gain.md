@@ -75,3 +75,5 @@ flowchart LR
 关于 I²C 状态读取、故障到物理通道的映射与 UDS 诊断，见 [功放控制与诊断通信](21-amplifier-control-diagnostics.md)。
 
 DSP 参数成组下发、增益斜坡、配置版本和恢复详见 [DSP 参数与配置生命周期](24-dsp-configuration-lifecycle.md)。
+
+分频区的声压相加、时间参考和多座位验证见 [座舱扬声器极性、分频与时延对齐](29-speaker-crossover-time-alignment.md)。
