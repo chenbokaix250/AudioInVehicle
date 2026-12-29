@@ -77,3 +77,5 @@ flowchart LR
 DSP 参数成组下发、增益斜坡、配置版本和恢复详见 [DSP 参数与配置生命周期](24-dsp-configuration-lifecycle.md)。
 
 分频区的声压相加、时间参考和多座位验证见 [座舱扬声器极性、分频与时延对齐](29-speaker-crossover-time-alignment.md)。
+
+若需区分上游削波、功放供电压降与热降额，见 [功放压降、削波与热降额](30-amplifier-supply-clipping-thermal.md)。

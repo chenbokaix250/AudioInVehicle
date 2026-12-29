@@ -20,7 +20,7 @@
 | AAOS 业务策略 | 媒体、导航、通话与告警如何参与焦点、音区、音量和路由？ | [03 Android Automotive 音频](docs/03-android.md)、[11 AAOS 多音区](docs/11-aaos-zones-routing.md)、[23 Android Audio HAL](docs/23-android-audio-hal-streams.md)、[25 收音机与外部媒体](docs/25-radio-external-media.md) |
 | Linux 板级实现 | 声卡、DAI、DMA 和 DAPM 如何关联？如何验证 TDM 多功放？ | [02 Linux 音频](docs/02-linux.md)、[10 ASoC 板级集成](docs/10-asoc-board-integration.md)、[20 PCM DMA 与 XRUN](docs/20-linux-pcm-dma-xrun.md)、[26 Linux 用户态音频](docs/26-linux-userspace-media-pipeline.md) |
 | MCU 与运行状态 | 上电、静音、提示音、故障与主机休眠唤醒时如何协同？ | [04 MCU 音频与功放控制](docs/04-mcu.md)、[13 MCU 提示音](docs/13-mcu-chime-availability.md)、[21 功放控制与诊断通信](docs/21-amplifier-control-diagnostics.md)、[27 音频电源管理与休眠唤醒](docs/27-audio-power-suspend-resume.md) |
-| DSP、传输与功放 | 在哪里混音、分频和限幅？板内总线与跨 ECU 网络各怎样交付样本？ | [05 功放与扬声器连接](docs/05-amplifiers.md)、[06 协议与接口选型](docs/06-protocols.md)、[09 系统设计框架](docs/09-system-design.md)、[12 A²B 音频网络](docs/12-a2b-network.md)、[14 DSP 与功放增益](docs/14-dsp-amplifier-gain.md)、[24 DSP 参数与配置](docs/24-dsp-configuration-lifecycle.md)、[29 扬声器分频与时延对齐](docs/29-speaker-crossover-time-alignment.md) |
+| DSP、传输与功放 | 在哪里混音、分频和限幅？板内总线与跨 ECU 网络各怎样交付样本？ | [05 功放与扬声器连接](docs/05-amplifiers.md)、[06 协议与接口选型](docs/06-protocols.md)、[09 系统设计框架](docs/09-system-design.md)、[12 A²B 音频网络](docs/12-a2b-network.md)、[14 DSP 与功放增益](docs/14-dsp-amplifier-gain.md)、[24 DSP 参数与配置](docs/24-dsp-configuration-lifecycle.md)、[29 扬声器分频与时延对齐](docs/29-speaker-crossover-time-alignment.md)、[30 功放压降、削波与热降额](docs/30-amplifier-supply-clipping-thermal.md) |
 | 车载以太网音频 | 多个 ECU 如何共用时间基准、控制排队并按时播放？ | [16 AVB/TSN 音频](docs/16-avb-tsn-audio.md) |
 | 蓝牙媒体与通话 | 怎样从手机媒体切换到双向语音？车内麦克风和回声参考在哪里接入？ | [15 蓝牙通话与 AEC](docs/15-bluetooth-voice-aec.md)、[18 车内麦克风阵列](docs/18-microphone-array.md) |
 | 集成与验证 | 从用户听感怎么追到端口、槽位和硬件，怎样测试正常及故障场景？ | [07 八通道参考方案](docs/07-integration.md)、[10 ASoC 板级集成](docs/10-asoc-board-integration.md)、[17 整车启动与故障矩阵](docs/17-audio-startup-fault-matrix.md)、[19 音频台架测量](docs/19-audio-bench-measurement.md)、[28 通道映射与诊断联调](docs/28-audio-channel-mapping.md) |
@@ -49,10 +49,13 @@
 - [x] 车载音频电源状态与休眠唤醒，覆盖 DAPM、MCU、时钟和功放静音时序，案例待目标台架验证。
 - [x] 车载音频通道映射与诊断联调，建立从业务、DSP、槽位到实物通道的核对方法，案例待目标台架验证。
 - [x] 座舱多扬声器的极性、分频与时延对齐，覆盖分频点相加、测量基准和座位间的取舍，案例待实车验证。
-- [ ] 功放供电压降、削波与热降额的联合验证，覆盖电源与输出波形同步采集及故障区分。
+- [x] 功放供电压降、削波与热降额的联合验证，覆盖电源与输出波形同步采集及故障区分，案例待目标台架验证。
+- [ ] 座舱主动降噪与路噪控制，覆盖参考传感器、误差麦克风、低时延路径和异常回退。
+- [ ] 车载音频自动化回归，覆盖测试信号、配置版本、总线与录音数据的统一判定。
 
 ## 更新记录
 
+- 2026-12-29 新增功放压降、削波与热降额专题，覆盖 BTL 功率余量、器件保护边界与台架变量隔离。
 - 2026-12-28 新增座舱扬声器分频与时延对齐专题，覆盖声压矢量相加、延时取整和多测点验证。
 - 2026-12-27 新增车载音频通道映射与诊断联调专题，覆盖八槽映射、功放通道重排、逐级打点和故障位置核对。
 - 2026-12-26 新增车载音频休眠唤醒专题，覆盖 AAOS、Linux DAPM、MCU 与功放时序及首声预算。
