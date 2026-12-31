@@ -94,3 +94,5 @@ print(f"delay={best_lag * 1000 / sample_rate:.2f} ms, correlation={scores[best_l
 | 结论 | 按项目要求判定并保留测量不确定度，边界值复测 |
 
 结合[整车启动与故障矩阵](17-audio-startup-fault-matrix.md)，可以在同一组录波中定位从业务事件到声学输出的延迟，并用单独的电气与声学测试解释音质变化。本文计算和合成信号分析示例已作软件验证，实际板卡、仪器和车辆测试待完成。
+
+将测量方法用于持续回归时，见 [车载音频自动化回归](32-audio-regression-automation.md)，其中包含采集完整性、边界判定与重试记录。
