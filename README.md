@@ -22,7 +22,7 @@
 | MCU 与运行状态 | 上电、静音、提示音、故障与主机休眠唤醒时如何协同？ | [04 MCU 音频与功放控制](docs/04-mcu.md)、[13 MCU 提示音](docs/13-mcu-chime-availability.md)、[21 功放控制与诊断通信](docs/21-amplifier-control-diagnostics.md)、[27 音频电源管理与休眠唤醒](docs/27-audio-power-suspend-resume.md) |
 | DSP、传输与功放 | 在哪里混音、分频和限幅？板内总线与跨 ECU 网络各怎样交付样本？ | [05 功放与扬声器连接](docs/05-amplifiers.md)、[06 协议与接口选型](docs/06-protocols.md)、[09 系统设计框架](docs/09-system-design.md)、[12 A²B 音频网络](docs/12-a2b-network.md)、[14 DSP 与功放增益](docs/14-dsp-amplifier-gain.md)、[24 DSP 参数与配置](docs/24-dsp-configuration-lifecycle.md)、[30 功放压降、削波与热降额](docs/30-amplifier-supply-clipping-thermal.md) |
 | 车载以太网音频 | 多个 ECU 如何共用时间基准、控制排队并按时播放？ | [16 AVB/TSN 音频](docs/16-avb-tsn-audio.md) |
-| 蓝牙媒体与通话 | 怎样从手机媒体切换到双向语音？车内麦克风和回声参考在哪里接入？ | [15 蓝牙通话与 AEC](docs/15-bluetooth-voice-aec.md)、[18 车内麦克风阵列](docs/18-microphone-array.md) |
+| 通话与车内扩声 | 蓝牙通话与乘员扩声如何接入麦克风、扬声器和回声参考？ | [15 蓝牙通话与 AEC](docs/15-bluetooth-voice-aec.md)、[18 车内麦克风阵列](docs/18-microphone-array.md)、[33 车内乘员通话与分区扩声](docs/33-in-car-communication.md) |
 | 座舱声学 | 扬声器在同一座位怎样叠加？怎样用振动参考和扬声器降低路噪？ | [29 扬声器分频与时延对齐](docs/29-speaker-crossover-time-alignment.md)、[31 主动降噪与路噪控制](docs/31-cabin-road-noise-control.md) |
 | 集成与验证 | 从用户听感怎么追到端口、槽位和硬件，怎样测试正常及故障场景？ | [07 八通道参考方案](docs/07-integration.md)、[10 ASoC 板级集成](docs/10-asoc-board-integration.md)、[17 整车启动与故障矩阵](docs/17-audio-startup-fault-matrix.md)、[19 音频台架测量](docs/19-audio-bench-measurement.md)、[28 通道映射与诊断联调](docs/28-audio-channel-mapping.md)、[32 音频自动化回归](docs/32-audio-regression-automation.md) |
 
@@ -53,11 +53,12 @@
 - [x] 功放供电压降、削波与热降额的联合验证，覆盖电源与输出波形同步采集及故障区分，案例待目标台架验证。
 - [x] 座舱主动降噪与路噪控制，覆盖参考传感器、误差麦克风、低时延路径和异常回退，案例待台架及实车验证。
 - [x] 车载音频自动化回归，覆盖测试信号、配置版本、总线与录音数据的统一判定，案例待目标台架验证。
-- [ ] 车内乘员通话与分区扩声，覆盖麦克风到远座扬声器的反馈环路、时延和增益。
+- [x] 车内乘员通话与分区扩声，覆盖麦克风到远座扬声器的反馈环路、时延和增益，案例待台架及实车验证。
 - [ ] 远端音频 ECU 更新与兼容性恢复，覆盖控制协议、槽位配置和固件版本不一致时的启动行为。
 
 ## 更新记录
 
+- 2027-01-01 新增车内乘员通话与分区扩声专题，覆盖播放参考、闭环增益、耳位时延和并播回退。
 - 2026-12-31 新增车载音频自动化回归专题，覆盖统一采集时基、首声边界判定、丢播与恢复测试。
 - 2026-12-30 新增座舱主动降噪与路噪控制专题，覆盖前馈控制、次级路径、时延预算和异常退出。
 - 2026-12-29 新增功放压降、削波与热降额专题，覆盖 BTL 功率余量、器件保护边界与台架变量隔离。
