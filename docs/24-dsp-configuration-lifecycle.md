@@ -95,3 +95,5 @@ ADI 数据手册提供对应器件的上电和程序参数装载流程。整车�
 本文的斜坡计算已通过软件验证，实际参数传输时序、DSP 行为及声学测量待产品台架完成。
 
 关联阅读：[DSP 与功放增益](14-dsp-amplifier-gain.md) · [Android Audio HAL](23-android-audio-hal-streams.md) · [整车启动与故障矩阵](17-audio-startup-fault-matrix.md)。
+
+主机和远端功放节点需要跨版本协同时，见 [远端音频 ECU 更新与兼容性恢复](34-remote-audio-ecu-update.md)。

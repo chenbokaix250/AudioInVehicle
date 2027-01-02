@@ -19,7 +19,7 @@
 | 整车系统设计 | 谁决定播放，样本去哪里，什么故障会影响声音可用性？ | [09 系统设计框架](docs/09-system-design.md) |
 | AAOS 业务策略 | 媒体、导航、通话与告警如何参与焦点、音区、音量和路由？ | [03 Android Automotive 音频](docs/03-android.md)、[11 AAOS 多音区](docs/11-aaos-zones-routing.md)、[23 Android Audio HAL](docs/23-android-audio-hal-streams.md)、[25 收音机与外部媒体](docs/25-radio-external-media.md) |
 | Linux 板级实现 | 声卡、DAI、DMA 和 DAPM 如何关联？如何验证 TDM 多功放？ | [02 Linux 音频](docs/02-linux.md)、[10 ASoC 板级集成](docs/10-asoc-board-integration.md)、[20 PCM DMA 与 XRUN](docs/20-linux-pcm-dma-xrun.md)、[26 Linux 用户态音频](docs/26-linux-userspace-media-pipeline.md) |
-| MCU 与运行状态 | 上电、静音、提示音、故障与主机休眠唤醒时如何协同？ | [04 MCU 音频与功放控制](docs/04-mcu.md)、[13 MCU 提示音](docs/13-mcu-chime-availability.md)、[21 功放控制与诊断通信](docs/21-amplifier-control-diagnostics.md)、[27 音频电源管理与休眠唤醒](docs/27-audio-power-suspend-resume.md) |
+| MCU 与运行状态 | 上电、静音、提示音、休眠唤醒和远端 ECU 更新时如何协同？ | [04 MCU 音频与功放控制](docs/04-mcu.md)、[13 MCU 提示音](docs/13-mcu-chime-availability.md)、[21 功放控制与诊断通信](docs/21-amplifier-control-diagnostics.md)、[27 音频电源管理与休眠唤醒](docs/27-audio-power-suspend-resume.md)、[34 远端音频 ECU 更新与恢复](docs/34-remote-audio-ecu-update.md) |
 | DSP、传输与功放 | 在哪里混音、分频和限幅？板内总线与跨 ECU 网络各怎样交付样本？ | [05 功放与扬声器连接](docs/05-amplifiers.md)、[06 协议与接口选型](docs/06-protocols.md)、[09 系统设计框架](docs/09-system-design.md)、[12 A²B 音频网络](docs/12-a2b-network.md)、[14 DSP 与功放增益](docs/14-dsp-amplifier-gain.md)、[24 DSP 参数与配置](docs/24-dsp-configuration-lifecycle.md)、[30 功放压降、削波与热降额](docs/30-amplifier-supply-clipping-thermal.md) |
 | 车载以太网音频 | 多个 ECU 如何共用时间基准、控制排队并按时播放？ | [16 AVB/TSN 音频](docs/16-avb-tsn-audio.md) |
 | 通话与车内扩声 | 蓝牙通话与乘员扩声如何接入麦克风、扬声器和回声参考？ | [15 蓝牙通话与 AEC](docs/15-bluetooth-voice-aec.md)、[18 车内麦克风阵列](docs/18-microphone-array.md)、[33 车内乘员通话与分区扩声](docs/33-in-car-communication.md) |
@@ -54,10 +54,13 @@
 - [x] 座舱主动降噪与路噪控制，覆盖参考传感器、误差麦克风、低时延路径和异常回退，案例待台架及实车验证。
 - [x] 车载音频自动化回归，覆盖测试信号、配置版本、总线与录音数据的统一判定，案例待目标台架验证。
 - [x] 车内乘员通话与分区扩声，覆盖麦克风到远座扬声器的反馈环路、时延和增益，案例待台架及实车验证。
-- [ ] 远端音频 ECU 更新与兼容性恢复，覆盖控制协议、槽位配置和固件版本不一致时的启动行为。
+- [x] 远端音频 ECU 更新与兼容性恢复，覆盖控制协议、槽位配置和固件版本不一致时的启动行为，案例待目标台架验证。
+- [ ] 提示音、媒体与导航的跨层音量仲裁，覆盖 AAOS 音量组、DSP 降音、功放限幅与恢复顺序。
+- [ ] 车载 USB 音频与外接端点，覆盖格式协商、时钟、热插拔和音区路由恢复。
 
 ## 更新记录
 
+- 2027-01-02 新增远端音频 ECU 更新与兼容性恢复专题，覆盖版本矩阵、服务暂停预算、逐槽验证和中断恢复。
 - 2027-01-01 新增车内乘员通话与分区扩声专题，覆盖播放参考、闭环增益、耳位时延和并播回退。
 - 2026-12-31 新增车载音频自动化回归专题，覆盖统一采集时基、首声边界判定、丢播与恢复测试。
 - 2026-12-30 新增座舱主动降噪与路噪控制专题，覆盖前馈控制、次级路径、时延预算和异常退出。
